@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title> Edit Employee</title>
+</head>
+<style>/* Background overlay with blur */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(5px);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 999;
+}
+
+/* Modal box */
+.modal {
+    background: #fff;
+    padding: 25px;
+    width: 400px;
+    border-radius: 12px;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+
+    animation: popup 0.3s ease;
+}
+
+/* Animation */
+@keyframes popup {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Form styling */
+.modal form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.modal input,
+.modal select,
+.modal textarea {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.modal button {
+    padding: 10px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.modal button:hover {
+    background: #0056b3;
+}
+
+.modal {
+    position: relative; /* IMPORTANT for positioning button */
+}
+
+/* Close button style */
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+
+    background: #ff4d4d;
+    color: white;
+
+    border: none;
+    border-radius: 50%;
+
+    width: 30px;
+    height: 35px;
+
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.close-btn {
+    background: white;
+    color: #333;
+    border: none;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+/* Hover effect */
+.close-btn:hover {
+    background: #cc0000;
+}
+</style>
+
+<body>
+    <div class="modal-overlay">
+    <div class="modal">
+
+        <h2>Edit Employee</h2>
+
+        <form action="/update" method="POST">
+
+            <input type="hidden" name="id" value="{{ .ID }}">
+
+            <input name="name" value="{{ .Name }}">
+            <input name="email" value="{{ .Email }}">
+            <input name="phone" value="{{ .Phone }}">
+
+            <div class="gender">
+                <input type="radio" name="gender" value="Male" {{if eq .Gender "Male" }}checked{{end}}> Male
+                <input type="radio" name="gender" value="Female" {{if eq .Gender "Female" }}checked{{end}}> Female
+            </div>
+
+            <input type="date" name="dob" value="{{ .Dob }}">
+
+            <select name="department">
+                <option {{if eq .Department "HR" }}selected{{end}}>HR</option>
+                <option {{if eq .Department "IT" }}selected{{end}}>IT</option>
+            </select>
+
+            <input name="role" value="{{ .Role }}">
+            <input name="salary" value="{{ .Salary }}">
+
+            <textarea name="address">{{ .Address }}</textarea>
+
+            <input type="date" name="joining" value="{{ .JoiningDate }}">
+
+            <button type="submit">Update</button>
+            <button class="close-btn" onclick="window.history.back()">X</button>
+
+        </form>
+
+    </div>
+</div>
+</body>
+
+</html>

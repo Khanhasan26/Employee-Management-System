@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Employee Form</title>
+    <link rel="stylesheet" href="/static/css/employeeform.css">
+    
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Employee Form</h2>
+
+        <form action="/employee" method="POST">
+            <!-- 1 -->
+            <label>Name</label>
+            <input type="text" name = "name" placeholder="Enter full name">
+
+            <!-- 2 -->
+            <label>Email</label>
+            <input type="email" name = "email" placeholder="Enter email">
+
+            <!-- 3 -->
+            <label>Phone Number</label>
+            <input type="tel" name = "phone"  placeholder="Enter phone number" pattern="[0-9]{10}" maxlength="10" required>
+
+            <!-- 4 -->
+            <label>Gender</label>
+            <div class="gender">
+                <input type="radio" name="gender" value="Male"> Male
+                <input type="radio" name="gender" value="Female"> Female
+            </div>
+
+            <!-- 5 -->
+            <label>Date of Birth</label>
+            <input type="date" name="dob">
+
+            <!-- 6 -->
+            <label>Department</label>
+            <select name="department">
+                <option>Select Department</option>
+                <option>Development</option>
+                <option>IT</option>
+                <option>HR</option>
+                <option>Service Now</option>
+            </select>
+
+            <!-- 7 -->
+            <label>Job Role</label>
+            <input type="text" name="role" placeholder="Enter job role">
+
+            <!-- 8 -->
+            <label>Salary</label>
+            <input type="number" name="salary" placeholder="Enter salary">
+
+            <!-- 9 -->
+            <label>Address</label>
+            <textarea rows="3" name="address" placeholder="Enter address"></textarea>
+
+            <!-- 10 -->
+            <label>Joining Date</label>
+            <input type="date" name="joining_date">
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+
+
+</body>
+
+</html>

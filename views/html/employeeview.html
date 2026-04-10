@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Employee List</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f8;
+        }
+
+        .container {
+            width: 90%;
+            margin: 30px auto;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th,
+        td {
+            padding: 10px;
+            border: 1px solid #ccc;
+            text-align: center;
+        }
+
+        th {
+            background: #007bff;
+            color: white;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Employee Records</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Gender</th>
+                    <th>DOB</th>
+                    <th>Department</th>
+                    <th>Role</th>
+                    <th>Salary</th>
+                    <th>Address</th>
+                    <th>Joining Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{ range .employees }}
+                <tr>
+                    <td>{{ .id }}</td>
+                    <td>{{ .name }}</td>
+                    <td>{{ .email }}</td>
+                    <td>{{ .phone }}</td>
+                    <td>{{ .gender }}</td>
+                    <td>{{ .dob }}</td>
+                    <td>{{ .department }}</td>
+                    <td>{{ .role }}</td>
+                    <td>{{ .salary }}</td>
+                    <td>{{ .address }}</td>
+                    <td>{{ .joining_date }}</td>
+                    <td>
+                        <a href="/edit/{{ .id }}" style="margin-right:10px; color:#007bff">
+                            <i class="fa-solid fa-pen"></i>
+                        </a>
+
+                        <a href="/delete/{{ .id }}" style="color:#007bff">
+                            <i class="fa-solid fa-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+                {{ end }}
+            </tbody>
+        </table>
+    </div>
+    
+
+
+
+</body>
+
+</html>
